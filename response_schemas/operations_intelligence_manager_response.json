@@ -1,0 +1,98 @@
+{
+  "agent_name": "Operations Intelligence Manager",
+  "agent_id": "69a1474bd424ea819e09be31",
+  "description": "Coordinates all sub-agents to process user queries about business performance, risk, and workflows. Routes tasks, aggregates results from data analysis, predictions, workflow design, and summaries into a unified operational intelligence response.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "key_metrics": [
+      {
+        "metric": "string",
+        "value": "string",
+        "trend": "string",
+        "status": "string"
+      }
+    ],
+    "risk_assessment": {
+      "overall_risk_score": "number",
+      "risk_level": "string",
+      "top_risks": [
+        "string"
+      ]
+    },
+    "priority_alerts": [
+      {
+        "alert": "string",
+        "severity": "string",
+        "recommended_action": "string"
+      }
+    ],
+    "recommendations": [
+      {
+        "recommendation": "string",
+        "impact": "string",
+        "priority": "string"
+      }
+    ],
+    "workflow_suggestions": [
+      {
+        "name": "string",
+        "description": "string",
+        "trigger": "string"
+      }
+    ],
+    "data_quality": {
+      "score": "number",
+      "issues": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "key_metrics": [
+      {
+        "metric": "sample string",
+        "value": "sample string",
+        "trend": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "risk_assessment": {
+      "overall_risk_score": 0,
+      "risk_level": "sample string",
+      "top_risks": [
+        "sample string"
+      ]
+    },
+    "priority_alerts": [
+      {
+        "alert": "sample string",
+        "severity": "sample string",
+        "recommended_action": "sample string"
+      }
+    ],
+    "recommendations": [
+      {
+        "recommendation": "sample string",
+        "impact": "sample string",
+        "priority": "sample string"
+      }
+    ],
+    "workflow_suggestions": [
+      {
+        "name": "sample string",
+        "description": "sample string",
+        "trigger": "sample string"
+      }
+    ],
+    "data_quality": {
+      "score": 0,
+      "issues": [
+        "sample string"
+      ]
+    }
+  }
+}

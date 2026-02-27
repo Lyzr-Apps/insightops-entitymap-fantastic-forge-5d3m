@@ -1,0 +1,22 @@
+{
+  "agent_name": "Slack Notification Agent",
+  "agent_id": "69a1479426750e22a9586850",
+  "description": "Sends operational alerts, risk warnings, and insight summaries to specified Slack channels. Formats messages with priority tags and relevant context.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "channel": "string",
+    "message_preview": "string",
+    "priority": "string",
+    "timestamp": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "channel": "sample string",
+    "message_preview": "sample string",
+    "priority": "sample string",
+    "timestamp": "sample string"
+  }
+}

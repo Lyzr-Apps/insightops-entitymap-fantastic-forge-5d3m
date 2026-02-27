@@ -1,0 +1,22 @@
+{
+  "agent_name": "Email Notification Agent",
+  "agent_id": "69a14794d863768503c9bba1",
+  "description": "Composes and sends alert emails, scheduled reports, and operational summaries to specified recipients via Gmail with appropriate subject lines and formatting.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "recipient": "string",
+    "subject": "string",
+    "message_preview": "string",
+    "timestamp": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "recipient": "sample string",
+    "subject": "sample string",
+    "message_preview": "sample string",
+    "timestamp": "sample string"
+  }
+}

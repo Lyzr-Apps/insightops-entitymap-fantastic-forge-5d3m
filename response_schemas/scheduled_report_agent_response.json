@@ -1,0 +1,66 @@
+{
+  "agent_name": "Scheduled Report Agent",
+  "agent_id": "69a14795d424ea819e09be67",
+  "description": "Automatically generates periodic operational reports by analyzing recent data patterns and predictions, then delivers them via email.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_title": "string",
+    "report_period": "string",
+    "executive_summary": "string",
+    "kpi_summary": [
+      {
+        "metric": "string",
+        "value": "string",
+        "trend": "string",
+        "change": "string"
+      }
+    ],
+    "risk_assessment": {
+      "overall_score": "number",
+      "level": "string",
+      "key_risks": [
+        "string"
+      ]
+    },
+    "recommendations": [
+      "string"
+    ],
+    "delivery_status": "string",
+    "recipient": "string"
+  },
+  "example_response": {
+    "report_title": "sample string",
+    "report_period": "sample string",
+    "executive_summary": "sample string",
+    "kpi_summary": [
+      {
+        "metric": "sample string",
+        "value": "sample string",
+        "trend": "sample string",
+        "change": "sample string"
+      }
+    ],
+    "risk_assessment": {
+      "overall_score": 0,
+      "level": "sample string",
+      "key_risks": [
+        "sample string"
+      ]
+    },
+    "recommendations": [
+      "sample string"
+    ],
+    "delivery_status": "sample string",
+    "recipient": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

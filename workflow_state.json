@@ -1,0 +1,107 @@
+{
+  "project_name": "InsightOps AI Command Center",
+  "pattern": "manager-subagent + independent agents",
+  "created_at": "2026-02-27T07:28:30Z",
+  "agents": {
+    "manager": {
+      "name": "Operations Intelligence Manager",
+      "agent_id": "69a1474bd424ea819e09be31",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "69a1472396a057bf406904f7",
+        "69a14723d863768503c9bb6a",
+        "69a1472426750e22a9586814",
+        "69a1473496a057bf406904fe"
+      ]
+    },
+    "sub_agents": [
+      {
+        "name": "Data Analysis Agent",
+        "agent_id": "69a1472396a057bf406904f7",
+        "type": "sub_agent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "capabilities": ["text"]
+      },
+      {
+        "name": "Predictive Analytics Agent",
+        "agent_id": "69a14723d863768503c9bb6a",
+        "type": "sub_agent",
+        "provider": "perplexity",
+        "model": "sonar-pro",
+        "capabilities": ["text", "web_search"]
+      },
+      {
+        "name": "Workflow Design Agent",
+        "agent_id": "69a1472426750e22a9586814",
+        "type": "sub_agent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "capabilities": ["text"]
+      },
+      {
+        "name": "Insight Summarizer Agent",
+        "agent_id": "69a1473496a057bf406904fe",
+        "type": "sub_agent",
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5",
+        "capabilities": ["text", "file_output"],
+        "file_output": true
+      }
+    ],
+    "independent_agents": [
+      {
+        "name": "Slack Notification Agent",
+        "agent_id": "69a1479426750e22a9586850",
+        "type": "independent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "capabilities": ["text", "slack"],
+        "tools": ["SLACK_CHAT_POST_MESSAGE", "SLACK_LIST_ALL_CHANNELS", "SLACK_FIND_CHANNELS"]
+      },
+      {
+        "name": "Email Notification Agent",
+        "agent_id": "69a14794d863768503c9bba1",
+        "type": "independent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "capabilities": ["text", "gmail"],
+        "tools": ["GMAIL_SEND_EMAIL"]
+      },
+      {
+        "name": "Scheduled Report Agent",
+        "agent_id": "69a14795d424ea819e09be67",
+        "type": "independent",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "capabilities": ["text", "file_output", "gmail"],
+        "file_output": true,
+        "tools": ["GMAIL_SEND_EMAIL"]
+      }
+    ]
+  },
+  "schedules": [
+    {
+      "schedule_id": "69a1479e25d4d77f732eaf3d",
+      "agent_id": "69a14795d424ea819e09be67",
+      "agent_name": "Scheduled Report Agent",
+      "cron_expression": "0 9 * * *",
+      "timezone": "America/New_York",
+      "message": "Generate the daily operational report. Compile all recent operational data, KPI trends, risk assessments, and create a comprehensive report. Email the report to the configured recipient.",
+      "is_active": false,
+      "description": "Daily at 9:00 AM ET"
+    }
+  ],
+  "response_schemas": [
+    "response_schemas/data_analysis_agent_response.json",
+    "response_schemas/predictive_analytics_agent_response.json",
+    "response_schemas/workflow_design_agent_response.json",
+    "response_schemas/insight_summarizer_agent_response.json",
+    "response_schemas/operations_intelligence_manager_response.json",
+    "response_schemas/slack_notification_agent_response.json",
+    "response_schemas/email_notification_agent_response.json",
+    "response_schemas/scheduled_report_agent_response.json"
+  ]
+}
