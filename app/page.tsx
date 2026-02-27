@@ -1589,14 +1589,24 @@ export default function Page() {
     setAuditLogs((prev) => [{ id: generateId(), timestamp: nowTimestamp(), ...entry }, ...prev])
   }, [])
 
+  const [globalError, setGlobalError] = useState<string | null>(null)
+
   const handleGenerateInsights = async () => {
     setManagerLoading(true)
     setActiveAgentId(MANAGER_AGENT_ID)
+    setGlobalError(null)
     try {
       const result = await callAIAgent('Provide a comprehensive operational intelligence report including executive summary, key metrics, risk assessment, priority alerts, recommendations, workflow suggestions, and data quality assessment.', MANAGER_AGENT_ID)
-      const parsed = parseManagerResponse(result)
-      if (parsed) { setManagerData(parsed); addAuditLog({ user: 'Ops Admin', action: 'Generate Insights', entity: 'Manager Agent', result: 'Success' }) }
+      if (!result.success && (result.error?.includes('Network error') || result.error?.includes('Cannot connect'))) {
+        setGlobalError('Cannot connect to the backend. The service may be starting up -- please wait a moment and try again.')
+        addAuditLog({ user: 'Ops Admin', action: 'Generate Insights', entity: 'Manager Agent', result: 'Failed - Network' })
+      } else {
+        const parsed = parseManagerResponse(result)
+        if (parsed) { setManagerData(parsed); addAuditLog({ user: 'Ops Admin', action: 'Generate Insights', entity: 'Manager Agent', result: 'Success' }) }
+        else { setGlobalError(result.error || 'Failed to parse agent response. Please try again.') }
+      }
     } catch (err) {
+      setGlobalError('Unable to reach the server. Please check your connection and try again.')
       addAuditLog({ user: 'Ops Admin', action: 'Generate Insights', entity: 'Manager Agent', result: 'Failed' })
     } finally { setManagerLoading(false); setActiveAgentId(null) }
   }
@@ -1649,6 +1659,18 @@ export default function Page() {
                   <Label htmlFor="sampleToggle" className="text-xs text-muted-foreground">Sample Data</Label>
                   <Switch id="sampleToggle" checked={sampleMode} onCheckedChange={setSampleMode} />
                 </div>
+
+                {globalError && (
+                  <div className="mx-6 mt-4 p-4 rounded-lg bg-red-50 border border-red-200 flex items-start gap-3">
+                    <FiAlertCircle className="w-5 h-5 text-red-500 flex-shrink-0 mt-0.5" />
+                    <div className="flex-1">
+                      <p className="text-sm font-medium text-red-800">Connection Error</p>
+                      <p className="text-xs text-red-600 mt-0.5">{globalError}</p>
+                      <p className="text-xs text-muted-foreground mt-2">Tip: Toggle "Sample Data" above to preview the app with demo data while the backend starts up.</p>
+                    </div>
+                    <button onClick={() => setGlobalError(null)} className="p-1 hover:bg-red-100 rounded transition-colors flex-shrink-0"><FiX className="w-4 h-4 text-red-400" /></button>
+                  </div>
+                )}
 
                 {currentPage === 'dashboard' && <DashboardPage managerData={managerData} loading={managerLoading} onGenerateInsights={handleGenerateInsights} sampleMode={sampleMode} />}
                 {currentPage === 'data' && <DataManagementPage onAuditLog={addAuditLog} sampleMode={sampleMode} />}
